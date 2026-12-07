@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2nd Period Challenge Exam Prep</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .container {
+      max-width: 42rem;
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 2rem;
+    }
+    .hidden {
+      display: none !important;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 0.5rem 0;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 0.5rem 0;
+    }
+    .subtitle {
+      color: #475569;
+      font-size: 0.875rem;
+      margin: 0 0 1.5rem 0;
+    }
+    .section-group {
+      margin-bottom: 1.5rem;
+    }
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.75rem;
+      color: #2563eb;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+    .book-list {
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      max-height: 15rem;
+      overflow-y: auto;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .book-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .book-item:hover {
+      background-color: #ffffff;
+      border-color: #e2e8f0;
+    }
+    .book-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .book-title-active {
+      color: #1e293b;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .book-title-disabled {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+      font-weight: 500;
+    }
+    .badge-loaded {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+    .badge-missing {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+    .input-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #334155;
+      margin-bottom: 0.375rem;
+    }
+    .number-input {
+      width: 8rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    .number-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    .hint-text {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-left: 0.5rem;
+    }
+    .error-text {
+      color: #dc2626;
+      font-size: 0.875rem;
+      margin: 0 0 1rem 0;
+    }
+    .btn {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-align: center;
+    }
+    .btn-full {
+      width: 100%;
+    }
+    .btn-flex {
+      flex: 1;
+    }
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-dark {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .btn-dark:hover {
+      background-color: #0f172a;
+    }
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-text {
+      font-weight: 600;
+      color: #334155;
+    }
+    .source-badge {
+      background-color: #e2e8f0;
+      color: #334155;
+      padding: 0.125rem 0.625rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .card-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      font-weight: 600;
+      margin: 0 0 0.25rem 0;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .answer-box {
+      margin-bottom: 1.5rem;
+      padding: 1rem;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 0.5rem;
+    }
+    .answer-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #047857;
+      font-weight: 600;
+      margin: 0 0 0.25rem 0;
+    }
+    .answer-text {
+      font-size: 1.05rem;
+      color: #064e3b;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .controls-row {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .footer-reset {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    .reset-btn {
+      background: none;
+      border: none;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      color: #475569;
+    }
+    .end-screen {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ================= SETUP SCREEN ================= -->
+    <div id="setup-screen">
+      <h1>Challenge Exam Prep</h1>
+      <p class="subtitle">Select the books/modules you want to include in this session.</p>
+
+      <!-- Book Selection List -->
+      <div class="section-group">
+        <div class="list-header">
+          <span class="section-label">Available Books</span>
+          <button type="button" onclick="toggleAllBooks()" class="link-btn">Select / Deselect All</button>
+        </div>
+        <div id="book-list" class="book-list">
+          <!-- Checkboxes injected by JS -->
+        </div>
+      </div>
+
+      <!-- Max Questions Input -->
+      <div class="section-group">
+        <label for="max-questions" class="input-label">
+          Max Questions for Session:
+        </label>
+        <input type="number" id="max-questions" min="1" max="500" class="number-input">
+        <span class="hint-text">(Adjust based on your free time)</span>
+      </div>
+
+      <!-- Error Message -->
+      <p id="setup-error" class="error-text hidden"></p>
+
+      <!-- Start Button -->
+      <button type="button" onclick="startQuiz()" class="btn btn-primary btn-full">
+        Start Study Session
+      </button>
+    </div>
+
+    <!-- ================= QUIZ SCREEN ================= -->
+    <div id="quiz-screen" class="hidden">
+      <!-- Top Bar -->
+      <div class="quiz-topbar">
+        <span id="progress-text" class="progress-text">Question 1 of 10</span>
+        <span id="source-badge" class="source-badge">020201a</span>
+      </div>
+
+      <!-- Question Box -->
+      <div class="section-group">
+        <p class="card-eyebrow">Question</p>
+        <div id="question-text" class="question-text"></div>
+      </div>
+
+      <!-- Answer Box (Hidden initially) -->
+      <div id="answer-box" class="answer-box hidden">
+        <p class="answer-eyebrow">Answer</p>
+        <div id="answer-text" class="answer-text"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-row">
+        <button type="button" id="see-answer-btn" onclick="showAnswer()" class="btn btn-dark btn-flex">
+          See Answer
+        </button>
+        <button type="button" id="next-btn" onclick="nextQuestion()" class="btn btn-primary btn-flex hidden">
+          Next Question &rarr;
+        </button>
+      </div>
+
+      <div class="footer-reset">
+        <button type="button" onclick="resetToSetup()" class="reset-btn">
+          End session &amp; return to book selection
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= END SCREEN ================= -->
+    <div id="end-screen" class="end-screen hidden">
+      <h2>Session Complete!</h2>
+      <p id="summary-text" class="subtitle">You reviewed 20 questions.</p>
+      <button type="button" onclick="resetToSetup()" class="btn btn-primary" style="padding: 0.75rem 1.5rem;">
+        Back to Book Selection
+      </button>
+    </div>
+
+  </div>
+
+  <!-- =====================================================================
+       CONFIGURATION & DATA REGISTRY
+       ===================================================================== -->
+  <script>
+    // 1. DEFAULT MAX QUESTIONS VARIABLE (Change this default whenever you want)
+    const DEFAULT_MAX_QUESTIONS = 20;
+
+    // 2. REGISTER YOUR BOOKS HERE
+    // Add an entry for each .js file you create.
+    // 'id' must match your filename (e.g., "020201a" for "020201a.js")
+    const AVAILABLE_BOOKS = [
+      { id: "020201a", title: "020201a - Construction Site Safety" },
+      { id: "020201bA", title: "020201bA - Wall framing Systems - Part A" },
+      { id: "020201bB", title: "020201bB - Wall framing Systems - Part B" },
+      { id: "020201c", title: "020201c - Ceiling Framing" },
+      { id: "020201d", title: "020201d - Building Envelope" },
+      { id: "020202aA", title: "020202aA - Roof Framing Systems - Part A" },
+      { id: "020202aB", title: "020202aB - Roof Framing Systems - Part B" },
+      { id: "020202aC", title: "020202aC - Roof Framing Systems - Part C" },
+      { id: "020202aD", title: "020202aD - Roof Framing Systems - Part D" },
+      { id: "020202aE", title: "020202aE - Roof Framing Systems - Part E" },
+      { id: "020202aF", title: "020202aF - Roof Framing Systems - Part F" },
+      { id: "020202aG", title: "020202aG - Roof Framing Systems - Part G" },
+      { id: "020202bA", title: "020202bA - Engineered Truss Systems - Part A" },
+      { id: "020202bB", title: "020202bB - Engineered Truss Systems - Part B" },
+      { id: "020203aA", title: "020203aA - Windows and Doors - Part A" },
+      { id: "020203aB", title: "020203aB - Windows and Doors - Part B" },
+      { id: "020203aC", title: "020203aC - Windows and Doors - Part C" },
+      { id: "020203bA", title: "020203bA - Exterior Finishes - Part A" },
+      { id: "020203bB", title: "020203bB - Exterior Finishes - Part B" },
+      { id: "020203c", title: "020203c - Residential Roof Coverings" },
+      { id: "020204aA", title: "020204aA - Single and Multi-Flight Stairs - Part A" },
+      { id: "020204aB", title: "020204aB - Single and Multi-Flight Stairs - Part B" },
+      { id: "020205a", title: "020205a - Drawing Standards" },
+      { id: "020205bA", title: "020205bA - Drawing Interpretation - Part A" },
+      { id: "020205bB", title: "020205bB - Drawing Interpretation - Part B" },
+      { id: "020205bC", title: "020205bC - Drawing Interpretation - Part C" },
+      { id: "020205bD", title: "020205bD - Drawing Interpretation - Part D" },
+      { id: "020205c", title: "020205c - Interpretation of Building Codes and Standards" }
+    ];
+
+    // Global object where your external .js files will deposit their questions
+    // Example inside 020201a.js:
+    // window.QUESTION_BANK["020201a"] = [
+    //   { q: "Your question?", a: "Your answer." }
+    // ];
+    window.QUESTION_BANK = {};
+  </script>
+
+  <!-- 3. LOAD YOUR EXTERNAL .JS QUESTION FILES HERE -->
+  <!-- Add a <script src="..."></script> line for every book listed above -->
+  <script src="020201a.js"></script>
+  <script src="020201bA.js"></script>
+  <script src="020201bB.js"></script>
+  <script src="020201c.js"></script>
+  <script src="020201d.js"></script>
+  <script src="020202aA.js"></script>
+  <script src="020202aB.js"></script>
+  <script src="020202aC.js"></script>
+  <script src="020202aD.js"></script>
+  <script src="020202aE.js"></script>
+  <script src="020202aF.js"></script>
+  <script src="020202aG.js"></script>
+  <script src="020202bA.js"></script>
+  <script src="020202bB.js"></script>
+  <script src="020203aA.js"></script>
+  <script src="020203aB.js"></script>
+  <script src="020203aC.js"></script>
+  <script src="020203bA.js"></script>
+  <script src="020203bB.js"></script>
+  <script src="020203c.js"></script>
+  <script src="020204aA.js"></script>
+  <script src="020204aB.js"></script>
+  <script src="020205a.js"></script>
+  <script src="020205bA.js"></script>
+  <script src="020205bB.js"></script>
+  <script src="020205bC.js"></script>
+  <script src="020205bD.js"></script>
+  <script src="020205c.js"></script>
+
+  <!-- =====================================================================
+       QUIZ APPLICATION LOGIC
+       ===================================================================== -->
+  <script>
+    let sessionQuestions = [];
+    let currentIndex = 0;
+
+    // Initialize Setup Screen
+    document.getElementById("max-questions").value = DEFAULT_MAX_QUESTIONS;
+    const bookListContainer = document.getElementById("book-list");
+
+    AVAILABLE_BOOKS.forEach(book => {
+      const loadedCount = window.QUESTION_BANK[book.id] ? window.QUESTION_BANK[book.id].length : 0;
+      const isLoaded = loadedCount > 0;
+
+      const label = document.createElement("label");
+      label.className = "book-item";
+      label.innerHTML = `
+        <div class="book-item-left">
+          <input type="checkbox" value="${book.id}" class="book-checkbox" ${isLoaded ? "checked" : "disabled"}>
+          <span class="${isLoaded ? 'book-title-active' : 'book-title-disabled'}">${book.title}</span>
+        </div>
+        <span class="badge ${isLoaded ? 'badge-loaded' : 'badge-missing'}">
+          ${isLoaded ? loadedCount + ' Qs' : 'File missing/empty'}
+        </span>
+      `;
+      bookListContainer.appendChild(label);
+    });
+
+    function toggleAllBooks() {
+      const checkboxes = document.querySelectorAll(".book-checkbox:not(:disabled)");
+      const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+      checkboxes.forEach(cb => cb.checked = !allChecked);
+    }
+
+    // Fisher-Yates Shuffle for true randomness
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function startQuiz() {
+      const errorEl = document.getElementById("setup-error");
+      errorEl.classList.add("hidden");
+
+      const selectedCheckboxes = document.querySelectorAll(".book-checkbox:checked");
+      if (selectedCheckboxes.length === 0) {
+        errorEl.textContent = "Please select at least one loaded book to start.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      // Gather questions from all selected books
+      let pool = [];
+      selectedCheckboxes.forEach(cb => {
+        const bookId = cb.value;
+        const questions = window.QUESTION_BANK[bookId] || [];
+        questions.forEach(item => {
+          pool.push({ ...item, source: bookId });
+        });
+      });
+
+      if (pool.length === 0) {
+        errorEl.textContent = "Selected books have no questions.";
+        errorEl.classList.remove("hidden");
+        return;
+      }
+
+      // Shuffle and slice to max questions
+      const maxQ = parseInt(document.getElementById("max-questions").value, 10) || DEFAULT_MAX_QUESTIONS;
+      sessionQuestions = shuffleArray(pool).slice(0, maxQ);
+      currentIndex = 0;
+
+      // Switch screens
+      document.getElementById("setup-screen").classList.add("hidden");
+      document.getElementById("end-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const current = sessionQuestions[currentIndex];
+      document.getElementById("progress-text").textContent = `Question ${currentIndex + 1} of ${sessionQuestions.length}`;
+      document.getElementById("source-badge").textContent = current.source;
+      document.getElementById("question-text").textContent = current.q;
+      document.getElementById("answer-text").textContent = current.a;
+
+      // Reset visibility
+      document.getElementById("answer-box").classList.add("hidden");
+      document.getElementById("see-answer-btn").classList.remove("hidden");
+      document.getElementById("next-btn").classList.add("hidden");
+    }
+
+    function showAnswer() {
+      document.getElementById("answer-box").classList.remove("hidden");
+      document.getElementById("see-answer-btn").classList.add("hidden");
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.innerHTML = (currentIndex === sessionQuestions.length - 1) ? "Finish Session" : "Next Question &rarr;";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < sessionQuestions.length) {
+        renderQuestion();
+      } else {
+        document.getElementById("quiz-screen").classList.add("hidden");
+        document.getElementById("summary-text").textContent = `You reviewed ${sessionQuestions.length} question(s).`;
+        document.getElementById("end-screen").classList.remove("hidden");
+      }
+    }
+
+    function resetToSetup() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("end-screen").classList.add("hidden");
+      document.getElementById("setup-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
